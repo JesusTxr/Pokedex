@@ -12,10 +12,14 @@ class PokemonDetailRepositoryImpl implements PokemonDetailRepository {
   @override
   Future<PokemonCardDetail> getCardById({required String id}) async {
     try {
-      final response = await _dio.get<Map<String, dynamic>>('$_baseUrl/cards/$id');
+      final response = await _dio.get<Map<String, dynamic>>(
+        '$_baseUrl/cards/$id',
+      );
 
       if (response.statusCode == 200 && response.data != null) {
-        final result = (response.data! as Map<String, dynamic>)['data'] as Map<String, dynamic>;
+        final result =
+            (response.data! as Map<String, dynamic>)['data']
+                as Map<String, dynamic>;
         final card = PokemonCardDetailModel.fromJson(result).toEntity();
         return card;
       } else {
