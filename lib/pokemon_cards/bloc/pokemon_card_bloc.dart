@@ -56,6 +56,15 @@ class PokemonCardBloc extends Bloc<PokemonCardEvent, PokemonCardState> {
       _currentPage = 1;
       final cards = await _pokemonCardRepository.getCards(
         page: _currentPage,
+        types: event.newFilters,
+      );
+      _currentPage++;
+      emit(
+        state.copyWith(
+          status: PokemonCardStatus.success,
+          cards: cards,
+        ),
+      );
     } on Exception {
       emit(state.copyWith(status: PokemonCardStatus.failure));
     }
@@ -72,6 +81,17 @@ class PokemonCardBloc extends Bloc<PokemonCardEvent, PokemonCardState> {
     emit(const PokemonCardState(status: PokemonCardStatus.initial));
     try {
       _currentPage = 1;
+      final cards = await _pokemonCardRepository.searchCards(
+        name: event.query,
+        page: _currentPage,
+      );
+      _currentPage++;
+      emit(
+        state.copyWith(
+          status: PokemonCardStatus.success,
+          cards: cards,
+        ),
+      );
     } on Exception {
       emit(state.copyWith(status: PokemonCardStatus.failure));
     }
@@ -94,6 +114,7 @@ class PokemonCardBloc extends Bloc<PokemonCardEvent, PokemonCardState> {
           status: PokemonCardStatus.success,
           cards: cards,
         ),
+      );
     } on Exception {
       emit(state.copyWith(status: PokemonCardStatus.failure));
     }
@@ -114,7 +135,9 @@ class PokemonCardBloc extends Bloc<PokemonCardEvent, PokemonCardState> {
         return emit(
           state.copyWith(
             status: PokemonCardStatus.success,
-                      cards: cards,          ),
+            cards: cards,
+            hasReachedMax: false,
+          ),
         );
       }
 

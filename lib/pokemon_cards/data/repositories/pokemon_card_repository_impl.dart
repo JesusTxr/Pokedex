@@ -31,6 +31,10 @@ class PokemonCardRepositoryImpl implements PokemonCardRepository {
 
       final response = await _dio.get<Map<String, dynamic>>(
         '$_baseUrl/cards',
+        queryParameters: queryParameters,
+      );
+
+      if (response.statusCode == 200 && response.data != null) {
         final results = (response.data! as Map<String, dynamic>)['data'] as List;
         final cards = results
             .map(
