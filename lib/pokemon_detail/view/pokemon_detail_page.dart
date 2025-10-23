@@ -5,7 +5,7 @@ import 'package:pokecard_dex/pokemon_detail/data/repositories/pokemon_detail_rep
 import 'package:pokecard_dex/pokemon_detail/view/pokemon_detail_view.dart';
 
 class PokemonDetailPage extends StatelessWidget {
-  const PokemonDetailPage({super.key, required this.cardId});
+  const PokemonDetailPage({required this.cardId, super.key});
 
   final String cardId;
 

@@ -1,9 +1,8 @@
 import 'package:dio/dio.dart';
+import 'package:pokecard_dex/api_key.dart';
 import 'package:pokecard_dex/pokemon_cards/data/models/pokemon_card_model.dart';
 import 'package:pokecard_dex/pokemon_cards/domain/entities/pokemon_card.dart';
 import 'package:pokecard_dex/pokemon_cards/domain/repositories/pokemon_card_repository.dart';
-
-import 'package:pokecard_dex/api_key.dart';
 
 class PokemonCardRepositoryImpl implements PokemonCardRepository {
   PokemonCardRepositoryImpl({Dio? dio}) : _dio = dio ?? Dio() {
@@ -30,13 +29,9 @@ class PokemonCardRepositoryImpl implements PokemonCardRepository {
         queryParameters['q'] = 'types:(${types.join(' OR ')})';
       }
 
-      final response = await _dio.get(
+      final response = await _dio.get<Map<String, dynamic>>(
         '$_baseUrl/cards',
-        queryParameters: queryParameters,
-      );
-
-      if (response.statusCode == 200 && response.data != null) {
-        final results = response.data['data'] as List;
+        final results = (response.data! as Map<String, dynamic>)['data'] as List;
         final cards = results
             .map(
               (cardData) => PokemonCardModel.fromJson(
@@ -49,8 +44,6 @@ class PokemonCardRepositoryImpl implements PokemonCardRepository {
         throw Exception('Failed to load Pokémon cards');
       }
     } on DioException catch (e) {
-      // Manejar errores específicos de Dio (ej. problemas de red)
-      print(e);
       throw Exception('Failed to load Pokémon cards: ${e.message}');
     }
   }
@@ -61,10 +54,10 @@ class PokemonCardRepositoryImpl implements PokemonCardRepository {
     required int page,
   }) async {
     try {
-      final response = await _dio.get(
+      final response = await _dio.get<Map<String, dynamic>>(
         '$_baseUrl/cards',
         queryParameters: {
-          'q': 'name:${name}*',
+          'q': 'name:$name*',
           'page': page,
           'pageSize': 20,
           'orderBy': 'name',
@@ -72,7 +65,7 @@ class PokemonCardRepositoryImpl implements PokemonCardRepository {
       );
 
       if (response.statusCode == 200 && response.data != null) {
-        final results = response.data['data'] as List;
+        final results = (response.data! as Map<String, dynamic>)['data'] as List;
         final cards = results
             .map(
               (cardData) => PokemonCardModel.fromJson(
@@ -85,7 +78,6 @@ class PokemonCardRepositoryImpl implements PokemonCardRepository {
         throw Exception('Failed to load Pokémon cards');
       }
     } on DioException catch (e) {
-      print(e);
       throw Exception('Failed to load Pokémon cards: ${e.message}');
     }
   }

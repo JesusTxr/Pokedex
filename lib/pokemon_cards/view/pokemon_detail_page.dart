@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class PokemonDetailPage extends StatelessWidget {
-  const PokemonDetailPage({super.key, required this.cardId});
+  const PokemonDetailPage({required this.cardId, super.key});
 
   final String cardId;
 

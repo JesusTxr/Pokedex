@@ -77,7 +77,6 @@ void main() {
           const PokemonCardState(
             status: PokemonCardStatus.success,
             cards: mockCards,
-            hasReachedMax: true,
           ),
         ],
       );

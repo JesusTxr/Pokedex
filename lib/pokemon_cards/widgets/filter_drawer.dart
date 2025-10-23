@@ -5,7 +5,7 @@ import 'package:pokecard_dex/pokemon_cards/bloc/pokemon_card_bloc.dart';
 class FilterDrawer extends StatelessWidget {
   const FilterDrawer({super.key});
 
-  final List<String> pokemonTypes = const [
+  static const List<String> pokemonTypes = [
     'Colorless',
     'Darkness',
     'Dragon',
@@ -37,7 +37,7 @@ class FilterDrawer extends StatelessWidget {
               value: activeFilters.contains(type),
               onChanged: (bool? value) {
                 final newFilters = Set<String>.from(activeFilters);
-                if (value == true) {
+                if (value ?? false) {
                   newFilters.add(type);
                 } else {
                   newFilters.remove(type);
@@ -45,7 +45,7 @@ class FilterDrawer extends StatelessWidget {
                 context.read<PokemonCardBloc>().add(FilterChanged(newFilters));
               },
             );
-          }).toList(),
+          }),
         ],
       ),
     );

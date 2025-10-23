@@ -27,7 +27,7 @@ class PokemonDetailBloc extends Bloc<PokemonDetailEvent, PokemonDetailState> {
           card: card,
         ),
       );
-    } catch (_) {
+    } on Exception {
       emit(state.copyWith(status: PokemonDetailStatus.failure));
     }
   }

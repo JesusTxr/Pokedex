@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:pokecard_dex/pokemon_cards/domain/entities/pokemon_card.dart';
 
 class CardListItem extends StatelessWidget {
-  const CardListItem({super.key, required this.card});
+  const CardListItem({required this.card, super.key});
 
   final PokemonCard card;
 
@@ -14,7 +14,7 @@ class CardListItem extends StatelessWidget {
       child: InkWell(
         onTap: () => context.go('/card/${card.id}'),
         child: Padding(
-          padding: const EdgeInsets.all(12.0),
+          padding: const EdgeInsets.all(12),
           child: Row(
             children: [
               SizedBox(
