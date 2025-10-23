@@ -35,8 +35,7 @@ class PokemonCardRepositoryImpl implements PokemonCardRepository {
       );
 
       if (response.statusCode == 200 && response.data != null) {
-        final results =
-            (response.data! as Map<String, dynamic>)['data'] as List;
+                final results = response.data!['data'] as List;
         final cards = results
             .map(
               (cardData) => PokemonCardModel.fromJson(
@@ -70,8 +69,7 @@ class PokemonCardRepositoryImpl implements PokemonCardRepository {
       );
 
       if (response.statusCode == 200 && response.data != null) {
-        final results =
-            (response.data! as Map<String, dynamic>)['data'] as List;
+                final results = response.data!['data'] as List;
         final cards = results
             .map(
               (cardData) => PokemonCardModel.fromJson(

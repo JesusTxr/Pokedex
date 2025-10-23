@@ -136,7 +136,6 @@ class PokemonCardBloc extends Bloc<PokemonCardEvent, PokemonCardState> {
           state.copyWith(
             status: PokemonCardStatus.success,
             cards: cards,
-            hasReachedMax: false,
           ),
         );
       }
@@ -153,7 +152,6 @@ class PokemonCardBloc extends Bloc<PokemonCardEvent, PokemonCardState> {
           state.copyWith(
             status: PokemonCardStatus.success,
             cards: List.of(state.cards)..addAll(cards),
-            hasReachedMax: false,
           ),
         );
       }

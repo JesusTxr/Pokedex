@@ -17,9 +17,7 @@ class PokemonDetailRepositoryImpl implements PokemonDetailRepository {
       );
 
       if (response.statusCode == 200 && response.data != null) {
-        final result =
-            (response.data! as Map<String, dynamic>)['data']
-                as Map<String, dynamic>;
+        final result = response.data!['data'] as Map<String, dynamic>;
         final card = PokemonCardDetailModel.fromJson(result).toEntity();
         return card;
       } else {
