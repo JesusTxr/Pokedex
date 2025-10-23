@@ -16,5 +16,11 @@ class PokemonCard extends Equatable {
   final String? supertype;
 
   @override
-  List<Object?> get props => [id, name, imageUrl, hp, supertype,];
+  List<Object?> get props => [
+    id,
+    name,
+    imageUrl,
+    hp,
+    supertype,
+  ];
 }

@@ -6,5 +6,8 @@ abstract class PokemonCardRepository {
     int pageSize = 20,
     Set<String> types = const {},
   });
-  Future<List<PokemonCard>> searchCards({required String name, required int page});
+  Future<List<PokemonCard>> searchCards({
+    required String name,
+    required int page,
+  });
 }

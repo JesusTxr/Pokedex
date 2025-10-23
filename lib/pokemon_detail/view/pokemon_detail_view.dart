@@ -23,7 +23,10 @@ class PokemonDetailView extends StatelessWidget {
                 child: Column(
                   children: [
                     Image.network(card.imageUrl),
-                    Text(card.name, style: Theme.of(context).textTheme.headlineMedium),
+                    Text(
+                      card.name,
+                      style: Theme.of(context).textTheme.headlineMedium,
+                    ),
                     Text('HP: ${card.hp ?? 'N/A'}'),
                     Text('Supertype: ${card.supertype ?? 'N/A'}'),
                     Text('Subtype: ${card.subtype ?? 'N/A'}'),

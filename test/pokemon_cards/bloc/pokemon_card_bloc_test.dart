@@ -32,7 +32,9 @@ void main() {
       blocTest<PokemonCardBloc, PokemonCardState>(
         'emits [success] when repository returns cards',
         build: () {
-          when(() => pokemonCardRepository.getCards(page: 1)).thenAnswer((_) async => mockCards);
+          when(
+            () => pokemonCardRepository.getCards(page: 1),
+          ).thenAnswer((_) async => mockCards);
           return buildBloc();
         },
         act: (bloc) => bloc.add(CardsFetched()),
@@ -47,7 +49,9 @@ void main() {
       blocTest<PokemonCardBloc, PokemonCardState>(
         'emits [failure] when repository throws exception',
         build: () {
-          when(() => pokemonCardRepository.getCards(page: 1)).thenThrow(Exception());
+          when(
+            () => pokemonCardRepository.getCards(page: 1),
+          ).thenThrow(Exception());
           return buildBloc();
         },
         act: (bloc) => bloc.add(CardsFetched()),
@@ -59,10 +63,15 @@ void main() {
       blocTest<PokemonCardBloc, PokemonCardState>(
         'emits hasReachedMax when repository returns empty list',
         build: () {
-          when(() => pokemonCardRepository.getCards(page: any(named: 'page'))).thenAnswer((_) async => []);
+          when(
+            () => pokemonCardRepository.getCards(page: any(named: 'page')),
+          ).thenAnswer((_) async => []);
           return buildBloc();
         },
-        seed: () => const PokemonCardState(status: PokemonCardStatus.success, cards: mockCards),
+        seed: () => const PokemonCardState(
+          status: PokemonCardStatus.success,
+          cards: mockCards,
+        ),
         act: (bloc) => bloc.add(CardsFetched()),
         expect: () => [
           const PokemonCardState(
@@ -78,7 +87,9 @@ void main() {
       blocTest<PokemonCardBloc, PokemonCardState>(
         'emits [success] when repository returns cards',
         build: () {
-          when(() => pokemonCardRepository.getCards(page: 1)).thenAnswer((_) async => mockCards);
+          when(
+            () => pokemonCardRepository.getCards(page: 1),
+          ).thenAnswer((_) async => mockCards);
           return buildBloc();
         },
         act: (bloc) => bloc.add(CardsRefreshed()),
@@ -94,7 +105,9 @@ void main() {
       blocTest<PokemonCardBloc, PokemonCardState>(
         'emits [failure] when repository throws exception',
         build: () {
-          when(() => pokemonCardRepository.getCards(page: 1)).thenThrow(Exception());
+          when(
+            () => pokemonCardRepository.getCards(page: 1),
+          ).thenThrow(Exception());
           return buildBloc();
         },
         act: (bloc) => bloc.add(CardsRefreshed()),

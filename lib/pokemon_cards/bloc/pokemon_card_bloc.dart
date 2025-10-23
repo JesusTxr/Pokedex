@@ -25,8 +25,8 @@ EventTransformer<E> throttleDroppable<E>(Duration duration) {
 
 class PokemonCardBloc extends Bloc<PokemonCardEvent, PokemonCardState> {
   PokemonCardBloc({required PokemonCardRepository pokemonCardRepository})
-      : _pokemonCardRepository = pokemonCardRepository,
-        super(const PokemonCardState()) {
+    : _pokemonCardRepository = pokemonCardRepository,
+      super(const PokemonCardState()) {
     on<CardsFetched>(
       _onCardsFetched,
       transformer: throttleDroppable(_throttleDuration),
@@ -46,16 +46,26 @@ class PokemonCardBloc extends Bloc<PokemonCardEvent, PokemonCardState> {
     FilterChanged event,
     Emitter<PokemonCardState> emit,
   ) async {
-    emit(state.copyWith(activeFilters: event.newFilters, status: PokemonCardStatus.initial));
+    emit(
+      state.copyWith(
+        activeFilters: event.newFilters,
+        status: PokemonCardStatus.initial,
+      ),
+    );
     try {
       _currentPage = 1;
-      final cards = await _pokemonCardRepository.getCards(page: _currentPage, types: event.newFilters);
+      final cards = await _pokemonCardRepository.getCards(
+        page: _currentPage,
+        types: event.newFilters,
+      );
       _currentPage++;
-      emit(state.copyWith(
-        status: PokemonCardStatus.success,
-        cards: cards,
-        hasReachedMax: false,
-      ));
+      emit(
+        state.copyWith(
+          status: PokemonCardStatus.success,
+          cards: cards,
+          hasReachedMax: false,
+        ),
+      );
     } catch (_) {
       emit(state.copyWith(status: PokemonCardStatus.failure));
     }
@@ -72,13 +82,18 @@ class PokemonCardBloc extends Bloc<PokemonCardEvent, PokemonCardState> {
     emit(const PokemonCardState(status: PokemonCardStatus.initial));
     try {
       _currentPage = 1;
-      final cards = await _pokemonCardRepository.searchCards(name: event.query, page: _currentPage);
+      final cards = await _pokemonCardRepository.searchCards(
+        name: event.query,
+        page: _currentPage,
+      );
       _currentPage++;
-      emit(state.copyWith(
-        status: PokemonCardStatus.success,
-        cards: cards,
-        hasReachedMax: false,
-      ));
+      emit(
+        state.copyWith(
+          status: PokemonCardStatus.success,
+          cards: cards,
+          hasReachedMax: false,
+        ),
+      );
     } catch (_) {
       emit(state.copyWith(status: PokemonCardStatus.failure));
     }
@@ -91,13 +106,18 @@ class PokemonCardBloc extends Bloc<PokemonCardEvent, PokemonCardState> {
     _currentPage = 1;
     emit(const PokemonCardState(status: PokemonCardStatus.initial));
     try {
-      final cards = await _pokemonCardRepository.getCards(page: _currentPage, types: state.activeFilters);
+      final cards = await _pokemonCardRepository.getCards(
+        page: _currentPage,
+        types: state.activeFilters,
+      );
       _currentPage++;
-      emit(state.copyWith(
-        status: PokemonCardStatus.success,
-        cards: cards,
-        hasReachedMax: false,
-      ));
+      emit(
+        state.copyWith(
+          status: PokemonCardStatus.success,
+          cards: cards,
+          hasReachedMax: false,
+        ),
+      );
     } catch (_) {
       emit(state.copyWith(status: PokemonCardStatus.failure));
     }
@@ -110,25 +130,35 @@ class PokemonCardBloc extends Bloc<PokemonCardEvent, PokemonCardState> {
     if (state.hasReachedMax) return;
     try {
       if (state.status == PokemonCardStatus.initial) {
-        final cards = await _pokemonCardRepository.getCards(page: _currentPage, types: state.activeFilters);
+        final cards = await _pokemonCardRepository.getCards(
+          page: _currentPage,
+          types: state.activeFilters,
+        );
         _currentPage++;
-        return emit(state.copyWith(
-          status: PokemonCardStatus.success,
-          cards: cards,
-          hasReachedMax: false,
-        ));
+        return emit(
+          state.copyWith(
+            status: PokemonCardStatus.success,
+            cards: cards,
+            hasReachedMax: false,
+          ),
+        );
       }
 
-      final cards = await _pokemonCardRepository.getCards(page: _currentPage, types: state.activeFilters);
+      final cards = await _pokemonCardRepository.getCards(
+        page: _currentPage,
+        types: state.activeFilters,
+      );
       _currentPage++;
       if (cards.isEmpty) {
         emit(state.copyWith(hasReachedMax: true));
       } else {
-        emit(state.copyWith(
-          status: PokemonCardStatus.success,
-          cards: List.of(state.cards)..addAll(cards),
-          hasReachedMax: false,
-        ));
+        emit(
+          state.copyWith(
+            status: PokemonCardStatus.success,
+            cards: List.of(state.cards)..addAll(cards),
+            hasReachedMax: false,
+          ),
+        );
       }
     } catch (_) {
       emit(state.copyWith(status: PokemonCardStatus.failure));

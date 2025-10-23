@@ -35,13 +35,15 @@ class PokemonCardRepositoryImpl implements PokemonCardRepository {
         queryParameters: queryParameters,
       );
 
-      if (response.statusCode == 200 && response.data!= null) {
+      if (response.statusCode == 200 && response.data != null) {
         final results = response.data['data'] as List;
         final cards = results
-          .map((cardData) =>
-                PokemonCardModel.fromJson(cardData as Map<String, dynamic>)
-                  .toEntity())
-          .toList();
+            .map(
+              (cardData) => PokemonCardModel.fromJson(
+                cardData as Map<String, dynamic>,
+              ).toEntity(),
+            )
+            .toList();
         return cards;
       } else {
         throw Exception('Failed to load Pokémon cards');
@@ -52,6 +54,7 @@ class PokemonCardRepositoryImpl implements PokemonCardRepository {
       throw Exception('Failed to load Pokémon cards: ${e.message}');
     }
   }
+
   @override
   Future<List<PokemonCard>> searchCards({
     required String name,
@@ -71,9 +74,11 @@ class PokemonCardRepositoryImpl implements PokemonCardRepository {
       if (response.statusCode == 200 && response.data != null) {
         final results = response.data['data'] as List;
         final cards = results
-            .map((cardData) =>
-                PokemonCardModel.fromJson(cardData as Map<String, dynamic>)
-                    .toEntity())
+            .map(
+              (cardData) => PokemonCardModel.fromJson(
+                cardData as Map<String, dynamic>,
+              ).toEntity(),
+            )
             .toList();
         return cards;
       } else {

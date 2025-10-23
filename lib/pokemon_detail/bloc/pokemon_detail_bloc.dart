@@ -8,8 +8,8 @@ part 'pokemon_detail_state.dart';
 
 class PokemonDetailBloc extends Bloc<PokemonDetailEvent, PokemonDetailState> {
   PokemonDetailBloc({required PokemonDetailRepository pokemonDetailRepository})
-      : _pokemonDetailRepository = pokemonDetailRepository,
-        super(const PokemonDetailState()) {
+    : _pokemonDetailRepository = pokemonDetailRepository,
+      super(const PokemonDetailState()) {
     on<CardDetailFetched>(_onCardDetailFetched);
   }
 
@@ -21,10 +21,12 @@ class PokemonDetailBloc extends Bloc<PokemonDetailEvent, PokemonDetailState> {
   ) async {
     try {
       final card = await _pokemonDetailRepository.getCardById(id: event.id);
-      emit(state.copyWith(
-        status: PokemonDetailStatus.success,
-        card: card,
-      ));
+      emit(
+        state.copyWith(
+          status: PokemonDetailStatus.success,
+          card: card,
+        ),
+      );
     } catch (_) {
       emit(state.copyWith(status: PokemonDetailStatus.failure));
     }

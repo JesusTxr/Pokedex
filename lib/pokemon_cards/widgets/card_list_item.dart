@@ -23,7 +23,8 @@ class CardListItem extends StatelessWidget {
                 child: Image.network(
                   card.imageUrl,
                   fit: BoxFit.contain,
-                  errorBuilder: (context, error, stackTrace) => const Icon(Icons.error),
+                  errorBuilder: (context, error, stackTrace) =>
+                      const Icon(Icons.error),
                   loadingBuilder: (context, child, loadingProgress) {
                     if (loadingProgress == null) return child;
                     return const Center(
@@ -44,7 +45,11 @@ class CardListItem extends StatelessWidget {
                     const SizedBox(height: 8),
                     Row(
                       children: [
-                        const Icon(Icons.favorite_border, size: 16, color: Colors.red),
+                        const Icon(
+                          Icons.favorite_border,
+                          size: 16,
+                          color: Colors.red,
+                        ),
                         const SizedBox(width: 4),
                         Text('HP: ${card.hp ?? 'N/A'}'),
                       ],
